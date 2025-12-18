@@ -1,0 +1,25 @@
+# CMake generation dependency list for this directory.
+C:/mingw64-new/mingw64/share/cmake-3.27/Modules/CMakeCInformation.cmake
+C:/mingw64-new/mingw64/share/cmake-3.27/Modules/CMakeCXXInformation.cmake
+C:/mingw64-new/mingw64/share/cmake-3.27/Modules/CMakeCommonLanguageInclude.cmake
+C:/mingw64-new/mingw64/share/cmake-3.27/Modules/CMakeGenericSystem.cmake
+C:/mingw64-new/mingw64/share/cmake-3.27/Modules/CMakeInitializeConfigs.cmake
+C:/mingw64-new/mingw64/share/cmake-3.27/Modules/CMakeLanguageInformation.cmake
+C:/mingw64-new/mingw64/share/cmake-3.27/Modules/CMakeRCInformation.cmake
+C:/mingw64-new/mingw64/share/cmake-3.27/Modules/CMakeSystemSpecificInformation.cmake
+C:/mingw64-new/mingw64/share/cmake-3.27/Modules/CMakeSystemSpecificInitialize.cmake
+C:/mingw64-new/mingw64/share/cmake-3.27/Modules/Compiler/CMakeCommonCompilerMacros.cmake
+C:/mingw64-new/mingw64/share/cmake-3.27/Modules/Compiler/MSVC-C.cmake
+C:/mingw64-new/mingw64/share/cmake-3.27/Modules/Compiler/MSVC-CXX.cmake
+C:/mingw64-new/mingw64/share/cmake-3.27/Modules/Compiler/MSVC.cmake
+C:/mingw64-new/mingw64/share/cmake-3.27/Modules/Platform/Windows-Initialize.cmake
+C:/mingw64-new/mingw64/share/cmake-3.27/Modules/Platform/Windows-MSVC-C.cmake
+C:/mingw64-new/mingw64/share/cmake-3.27/Modules/Platform/Windows-MSVC-CXX.cmake
+C:/mingw64-new/mingw64/share/cmake-3.27/Modules/Platform/Windows-MSVC.cmake
+C:/mingw64-new/mingw64/share/cmake-3.27/Modules/Platform/Windows.cmake
+C:/mingw64-new/mingw64/share/cmake-3.27/Modules/Platform/WindowsPaths.cmake
+D:/大三上/计算机网络/lab2/CMakeLists.txt
+D:/大三上/计算机网络/lab2/build/CMakeFiles/3.27.8/CMakeCCompiler.cmake
+D:/大三上/计算机网络/lab2/build/CMakeFiles/3.27.8/CMakeCXXCompiler.cmake
+D:/大三上/计算机网络/lab2/build/CMakeFiles/3.27.8/CMakeRCCompiler.cmake
+D:/大三上/计算机网络/lab2/build/CMakeFiles/3.27.8/CMakeSystem.cmake

@@ -1,0 +1,399 @@
+% -*- coding: utf-8 -*-
+%-------------------------designed by zcf--------------
+\documentclass[UTF8,a4paper,10pt]{ctexart}
+\usepackage[left=3.17cm, right=3.17cm, top=2.74cm, bottom=2.74cm]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx,subfig}
+\usepackage{float}
+\usepackage{cite}
+\usepackage{caption}
+\usepackage{enumerate}
+\usepackage{booktabs} %表格
+\usepackage{multirow}
+\newcommand{\tabincell}[2]{\begin{tabular}{@{}#1@{}}#2\end{tabular}}  %表格强制换行
+%-------------------------字体设置--------------
+% \usepackage{times} 
+\usepackage{ctex}
+\setCJKmainfont[ItalicFont=Noto Sans CJK SC Bold, BoldFont=Noto Serif CJK SC Black]{Noto Serif CJK SC}
+\newcommand{\yihao}{\fontsize{26pt}{36pt}\selectfont}           % 一号, 1.4 倍行距
+\newcommand{\erhao}{\fontsize{22pt}{28pt}\selectfont}          % 二号, 1.25倍行距
+\newcommand{\xiaoer}{\fontsize{18pt}{18pt}\selectfont}          % 小二, 单倍行距
+\newcommand{\sanhao}{\fontsize{16pt}{24pt}\selectfont}  %三号字
+\newcommand{\xiaosan}{\fontsize{15pt}{22pt}\selectfont}        % 小三, 1.5倍行距
+\newcommand{\sihao}{\fontsize{14pt}{21pt}\selectfont}            % 四号, 1.5 倍行距
+\newcommand{\banxiaosi}{\fontsize{13pt}{19.5pt}\selectfont}    % 半小四, 1.5倍行距
+\newcommand{\xiaosi}{\fontsize{12pt}{18pt}\selectfont}            % 小四, 1.5倍行距
+\newcommand{\dawuhao}{\fontsize{11pt}{11pt}\selectfont}       % 大五号, 单倍行距
+\newcommand{\wuhao}{\fontsize{10.5pt}{15.75pt}\selectfont}    % 五号, 单倍行距
+%-------------------------章节名----------------
+\usepackage{ctexcap} 
+\CTEXsetup[name={,、},number={ \chinese{section}}]{section}
+\CTEXsetup[name={（,）},number={\chinese{subsection}}]{subsection}
+\CTEXsetup[name={,.},number={\arabic{subsubsection}}]{subsubsection}
+%-------------------------页眉页脚--------------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\lhead{\kaishu \leftmark}
+% \chead{}
+\rhead{\kaishu 计算机网络lab2实验报告}%加粗\bfseries 
+\lfoot{}
+\cfoot{\thepage}
+\rfoot{}
+\renewcommand{\headrulewidth}{0.1pt}  
+\renewcommand{\footrulewidth}{0pt}%去掉横线
+\newcommand{\HRule}{\rule{\linewidth}{0.5mm}}%标题横线
+\newcommand{\HRulegrossa}{\rule{\linewidth}{1.2mm}}
+%-----------------------伪代码------------------
+\usepackage{algorithm}  
+\usepackage{algorithmicx}  
+\usepackage{algpseudocode}  
+\floatname{algorithm}{Algorithm}  
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}  
+\renewcommand{\algorithmicensure}{\textbf{Output:}} 
+\usepackage{lipsum}  
+\makeatletter
+\newenvironment{breakablealgorithm}
+  {% \begin{breakablealgorithm}
+  \begin{center}
+     \refstepcounter{algorithm}% New algorithm
+     \hrule height.8pt depth0pt \kern2pt% \@fs@pre for \@fs@ruled
+     \renewcommand{\caption}[2][\relax]{% Make a new \caption
+      {\raggedright\textbf{\ALG@name~\thealgorithm} ##2\par}%
+      \ifx\relax##1\relax % #1 is \relax
+         \addcontentsline{loa}{algorithm}{\protect\numberline{\thealgorithm}##2}%
+      \else % #1 is not \relax
+         \addcontentsline{loa}{algorithm}{\protect\numberline{\thealgorithm}##1}%
+      \fi
+      \kern2pt\hrule\kern2pt
+     }
+  }{% \end{breakablealgorithm}
+     \kern2pt\hrule\relax% \@fs@post for \@fs@ruled
+  \end{center}
+  }
+\makeatother
+%------------------------代码-------------------
+\usepackage{xcolor} 
+\usepackage{listings} 
+\lstset{ 
+breaklines,%自动换行
+basicstyle=\small,
+escapeinside=``,
+keywordstyle=\color{ blue!70} \bfseries,
+commentstyle=\color{red!50!green!50!blue!50},% 
+stringstyle=\ttfamily,% 
+extendedchars=false,% 
+linewidth=\textwidth,% 
+numbers=left,% 
+numberstyle=\tiny \color{blue!50},% 
+frame=trbl% 
+rulesepcolor= \color{ red!20!green!20!blue!20} 
+}
+%------------超链接----------
+\usepackage[colorlinks,linkcolor=black,anchorcolor=blue]{hyperref}
+%------------------------TODO-------------------
+\usepackage{enumitem,amssymb}
+\newlist{todolist}{itemize}{2}
+\setlist[todolist]{label=$\square$}
+% for check symbol 
+\usepackage{pifont}
+\newcommand{\cmark}{\ding{51}}%
+\newcommand{\xmark}{\ding{55}}%
+\newcommand{\done}{\rlap{$\square$}{\raisebox{2pt}{\large\hspace{1pt}\cmark}}\hspace{-2.5pt}}
+\newcommand{\wontfix}{\rlap{$\square$}{\large\hspace{1pt}\xmark}}
+%------------------------水印-------------------
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{eso-pic}
+
+\newcommand{\watermark}[3]{\AddToShipoutPictureBG{
+\parbox[b][\paperheight]{\paperwidth}{
+\vfill%
+\centering%
+\tikz[remember picture, overlay]%
+  \node [rotate = #1, scale = #2] at (current page.center)%
+    {\textcolor{gray!80!cyan!30!magenta!30}{#3}};
+\vfill}}}
+
+
+
+%———————————————————————————————————————————正文———————————————————————————————————————————————
+%----------------------------------------------
+\begin{document}
+\begin{titlepage}
+    \begin{center}
+    \includegraphics[width=0.8\textwidth]{NKU.png}\\[1cm]    
+    \textsc{\Huge \kaishu{\textbf{南\ \ \ \ \ \ 开\ \ \ \ \ \ 大\ \ \ \ \ \ 学}} }\\[0.9cm]
+    \textsc{\huge \kaishu{\textbf{计\ \ 算\ \ 机\ \ 学\ \ 院}}}\\[0.5cm]
+    \textsc{\Large \textbf{计算机网络lab2实验报告}}\\[0.8cm]
+    \HRule \\[0.9cm]
+    { \LARGE \bfseries 基于UDP的可靠数据传输协议设计与实现}\\[0.4cm]
+    \HRule \\[2.0cm]
+    \centering
+    \textsc{\LARGE 钱展飞\kaishu{\ \ \ \ }}\\[0.5cm]
+    \textsc{\LARGE \kaishu{年级\ :\ 2023级}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{专业\ :\ 计算机科学与技术}}\\[0.5cm]
+    \vfill
+    {\Large \today}
+    \end{center}
+\end{titlepage}
+%----------------------------------------------------------------
+\tableofcontents
+%----------------------------------------------------------------
+\newpage
+\watermark{60}{10}{NKU}
+\setcounter{page}{1}
+
+\section{实验概述}
+本实验旨在利用数据报套接字（UDP）在用户空间实现面向连接的可靠数据传输协议。协议包含连接管理（三次握手/四次挥手）、差错检测（校验和）、确认重传（流水线/SR）、流量控制（固定窗口）以及拥塞控制（RENO算法）。
+\subsection{实验目标}
+\begin{enumerate}
+    \item 利用C/C++语言，使用基本的Socket函数进行程序编写，不允许使用CSocket等封装后的类。
+    \item 实现单向数据传输，控制信息双向交互。
+    \item 给出详细的协议设计说明与实现方法说明。
+    \item 在规定的测试环境中，完成给定测试文件的传输，显示传输时间和平均吞吐率。
+    \item 观察不同发送窗口和接收窗口大小对传输性能的影响，以及不同丢包率对传输性能的影响。
+\end{enumerate}
+
+\section{实验代码设计}
+
+\subsection{项目文件结构}
+本项目主要包含以下四个源文件：
+\begin{itemize}
+    \item \texttt{Sender.cpp}: 发送端主程序。实现了文件读取、基于UDP的数据包发送、RENO拥塞控制算法（慢启动、拥塞避免、快重传、快恢复）、超时重传以及多线程ACK接收处理。
+    \item \texttt{Receiver.cpp}: 接收端主程序。实现了数据包接收、校验和验证、选择性确认（ACK）、乱序数据包缓存与重排、以及文件写入。
+    \item \texttt{Protocol.h}: 协议头文件。定义了数据包头部结构（Header）、标志位（SYN, ACK, FIN, DATA）以及最大分段大小（MSS）等常量。
+    \item \texttt{Utils.h / Utils.cpp}: 工具模块。提供了校验和计算、日志打印、时间戳获取以及丢包模拟等通用功能。
+\end{itemize}
+
+\subsection{协议设计}
+\subsubsection{报文结构}
+定义了如下协议头（Header），所有数据包均包含此头部，采用 \texttt{\#pragma pack(1)} 确保字节对齐：
+\begin{lstlisting}
+struct Header {
+    uint32_t seq;       // 序列号
+    uint32_t ack;       // 确认号
+    uint16_t flags;     // 标志位 (SYN, ACK, FIN, DATA)
+    uint16_t recv_window;// 接收窗口大小 (用于流量控制)
+    uint16_t checksum;  // 校验和 (CRC16 或 16位反码求和)
+    uint16_t length;    // 数据载荷长度
+};
+
+struct Packet {
+    Header header;
+    char data[MSS];     // 数据载荷 (MSS=1024)
+};
+\end{lstlisting}
+其中 \texttt{flags} 定义了包的类型：
+\begin{lstlisting}
+const uint16_t FLAG_SYN  = 0x01; // 建立连接
+const uint16_t FLAG_ACK  = 0x02; // 确认
+const uint16_t FLAG_FIN  = 0x04; // 断开连接
+const uint16_t FLAG_DATA = 0x08; // 数据传输
+\end{lstlisting}
+
+\subsubsection{差错检测（校验和）}
+为了保证数据传输的正确性，在 \texttt{Utils.cpp} 中实现了 \texttt{calculateChecksum} 函数。
+\begin{itemize}
+    \item \textbf{算法原理}：采用标准的 Internet 校验和算法（RFC 1071）。将数据看作 16 位整数序列进行二进制求和，如果最高位发生进位，则将进位加到最低位（回卷），最后对结果取反。
+    \item \textbf{实现细节}：计算前将 \texttt{checksum} 字段置零，计算后填入；接收端重新计算，若结果不为 0（或与原值不符）则丢弃。
+\end{itemize}
+
+\subsubsection{连接管理}
+
+\subsubsection{连接管理}
+\begin{itemize}
+    \item \textbf{建立连接（三次握手）：}
+    \begin{enumerate}
+        \item Sender 发送 SYN 包。
+        \item Receiver 收到后回复 SYN-ACK。
+        \item Sender 收到 SYN-ACK 后发送 ACK，连接建立。
+    \end{enumerate}
+    \item \textbf{断开连接（挥手）：}
+    \begin{enumerate}
+        \item 传输完成后，Sender 发送 FIN 包。
+        \item Receiver 收到 FIN 后回复 FIN-ACK 并关闭。
+    \end{enumerate}
+\end{itemize}
+
+\subsection{发送端 (Sender.cpp) 设计}
+发送端采用多线程架构，实现了 RENO 拥塞控制算法。
+
+\subsubsection{多线程架构与同步}
+\begin{itemize}
+    \item \textbf{主线程 (Main Loop)}：负责数据包的发送。
+    \begin{itemize}
+        \item 维护发送窗口 \texttt{base} 到 \texttt{nextSeqNum}。
+        \item 根据流控窗口 (receiver window) 和拥塞窗口 (cwnd) 计算有效窗口大小。
+        \item 检测超时：遍历已发送但未确认的包，如果 \texttt{CurrentTime - sentTime[i] > TIMEOUT\_MS}，则触发超时处理。
+    \end{itemize}
+    \item \textbf{接收线程 (Receive Thread)}：负责接收 ACK。
+    \begin{itemize}
+        \item 接收来自 Receiver 的 ACK 包。
+        \item 使用 \texttt{std::mutex} 锁保护共享状态变量（如 \texttt{base}, \texttt{cwnd}, \texttt{isAcked} 等），防止竞态条件。
+        \item 根据收到的 ACK 更新滑动窗口基址 \texttt{base}，并执行 RENO 算法的状态转移。
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{RENO 算法逻辑}
+RENO 算法的核心逻辑如下所示：
+
+\begin{breakablealgorithm}
+\caption{Sender RENO Algorithm}
+\begin{algorithmic}[1]
+\While{transfer not complete}
+    \State $effectiveWindow \gets \min(cwnd, maxWindowSize)$
+    \While{$nextSeqNum < base + effectiveWindow$}
+        \If{$!sentTime[nextSeqNum]$}
+            \State Send Packet($nextSeqNum$)
+            \State $sentTime[nextSeqNum] \gets Now()$
+        \EndIf
+        \State $nextSeqNum \gets nextSeqNum + 1$
+    \EndWhile
+    \State \Comment{Timeout Check}
+    \For{$i \gets base$ to $nextSeqNum$}
+        \If{$!isAcked[i]$ and $Now() - sentTime[i] > TIMEOUT$}
+            \State $ssthresh \gets \max(2, cwnd/2)$
+            \State $cwnd \gets 1.0$
+            \State $dupAckCount \gets 0$
+            \State $isFastRecovery \gets false$
+            \State Retransmit Packet($i$)
+            \State \textbf{break} \Comment{Handle one timeout at a time}
+        \EndIf
+    \EndFor
+\EndWhile
+\State
+\Function{OnReceiveAck}{$ack$}
+    \If{$ack > base$} \Comment{Disordered ACK / Gap}
+        \State $dupAckCount \gets dupAckCount + 1$
+        \If{$dupAckCount == 3$} \Comment{Fast Retransmit}
+            \State $ssthresh \gets \max(2, cwnd/2)$
+            \State $cwnd \gets ssthresh + 3$
+            \State $isFastRecovery \gets true$
+            \State Retransmit Packet($base$)
+        \EndIf
+    \ElsIf{$ack == base$} \Comment{New ACK}
+        \State Update $base$
+        \State $dupAckCount \gets 0$
+        \If{$isFastRecovery$}
+            \State $isFastRecovery \gets false$
+            \State $cwnd \gets ssthresh$
+        \Else
+            \If{$cwnd < ssthresh$} $cwnd \gets cwnd + 1$ \Comment{Slow Start}
+            \Else \ $cwnd \gets cwnd + 1/cwnd$ \Comment{Congestion Avoidance}
+            \EndIf
+        \EndIf
+    \EndIf
+\EndFunction
+\end{algorithmic}
+\end{breakablealgorithm}
+
+\subsection{接收端 (Receiver.cpp) 设计}
+接收端实现了选择重传 (SR) 风格的接收逻辑，确保数据的可靠交付。
+
+\subsubsection{ACK 机制}
+接收端对收到的每个正确校验的数据包都会回复 ACK。
+\begin{itemize}
+    \item \texttt{ack = pkt.seq}：明确告知发送端该序列号的包已收到。
+    \item 发送端根据收到的 ACK 更新 \texttt{isAcked} 数组。虽然发送端主要基于 \texttt{base} 的滑动来推进窗口，但这种 per-packet ACK 机制支持了选择性确认。
+\end{itemize}
+
+\subsubsection{接收缓冲区与乱序重排}
+使用 \texttt{std::map} 存储乱序到达的数据包，确保数据可靠且按序写入文件。
+\begin{lstlisting}
+std::map<uint32_t, Packet> packetBuffer; // 暂存乱序包
+uint32_t expectedSeq = 0;                // 期望收到的下一个序列号
+
+// 收到包后：
+if (pkt.header.seq >= expectedSeq && pkt.header.seq < expectedSeq + windowSize) {
+    packetBuffer[pkt.header.seq] = pkt; // 缓存
+    // 尝试连续写入
+    while (packetBuffer.count(expectedSeq)) {
+        Packet& p = packetBuffer[expectedSeq];
+        outFile.write(p.data, p.header.length);
+        packetBuffer.erase(expectedSeq);
+        expectedSeq++;
+    }
+}
+\end{lstlisting}
+
+\subsubsection{丢包模拟}
+为了测试可靠性机制，接收端在应用层根据设定的丢包率随机丢弃数据包：
+\begin{lstlisting}
+bool shouldDrop(double dropProbability) {
+    if (dropProbability <= 0.0) return false;
+    return ((double)rand() / (RAND_MAX)) < dropProbability;
+}
+\end{lstlisting}
+
+\section{实验结果展示}
+我们在不同的窗口大小和丢包率配置下进行了三组测试。
+
+\subsection{测试环境}
+\begin{itemize}
+    \item 操作系统：Windows
+    \item 网络环境：Localhost (127.0.0.1)
+    \item 测试文件：1MB 和 5MB 文本文件
+\end{itemize}
+
+\subsection{实验结果截图}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{实验结果展示.png}
+    \caption{传输过程日志与结果统计}
+    \label{fig:result}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{实验所用命令截图.png}
+    \caption{实验运行命令与参数配置}
+    \label{fig:cmd}
+\end{figure}
+
+\subsection{实验数据}
+\begin{table}[H]
+    \centering
+    \caption{不同配置下的传输性能对比}
+    \begin{tabular}{cccccc}
+        \toprule
+        \textbf{测试场景} & \textbf{窗口大小} & \textbf{丢包率} & \textbf{文件大小} & \textbf{传输时间 (s)} & \textbf{平均吞吐率 (Mbps)} \\
+        \midrule
+        Stop-and-Wait & 1 & 0\% & 1 MB & 4.444 & 1.89 \\
+        Pipeline (RENO) & 64 & 0\% & 5 MB & 6.958 & 6.03 \\
+        Pipeline (Loss) & 64 & 20\% & 5 MB & 478.488 & 0.09 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{结果分析}
+\subsubsection{停等协议 vs 流水线协议 (Window=1 vs 64)}
+在无丢包环境下，将窗口大小从 1 增加到 64，平均吞吐率从 1.89 Mbps 提升到了 6.03 Mbps，性能提升了约 3 倍。
+\begin{itemize}
+    \item \textbf{分析}：停等协议每发送一个包必须等待 ACK 才能发送下一个，信道利用率极低。流水线协议充分利用了 RTT 等待时间发送后续数据，显著提高了带宽利用率。
+\end{itemize}
+
+\subsubsection{丢包对 RENO 性能的影响 (Loss=0\% vs 20\%)}
+在 20\% 的高丢包率下，吞吐率从 6.03 Mbps 剧烈下降至 0.09 Mbps。
+\begin{itemize}
+    \item \textbf{现象}：日志中出现了大量的 \texttt{超时重传} 和 \texttt{触发快重传}。
+    \item \textbf{分析}：
+    \begin{itemize}
+        \item 高丢包率导致频繁的超时重传和快重传。
+        \item RENO 算法在检测到丢包时会大幅减小拥塞窗口 (cwnd)：超时时重置为 1，快重传时减半。
+        \item 结果是 cwnd 始终维持在极低水平（呈现锯齿状波动），无法发挥流水线的优势，且大量的带宽被重传数据占用。
+    \end{itemize}
+\end{itemize}
+
+\section{实验总结}
+本次实验通过使用 C++ 和 Winsock2 API，完整实现了基于 UDP 的可靠数据传输协议。实验涵盖了协议设计的全过程，包括头部定义、连接管理、差错控制、流量控制和拥塞控制。
+
+通过对比测试，我深刻体会到了：
+\begin{enumerate}
+    \item **流水线机制的重要性**：相比停等协议，流水线机制能大幅提高链路利用率和吞吐量。
+    \item **拥塞控制的必要性与代价**：RENO 算法能够有效避免网络拥塞，但在高丢包环境下，其激进的窗口调整策略（如超时重置为1）会导致传输性能显著下降。这体现了可靠性与性能之间的权衡。
+    \item **可靠传输实现的复杂性**：在 UDP 之上实现 TCP 的功能需要精细的状态管理，特别是处理乱序到达、超时重传和窗口滑动等细节。
+\end{enumerate}
+
+本次实验不仅验证了理论知识，也提升了对网络协议栈底层实现的理解。
+
+\end{document}
